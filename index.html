@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Quiz Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header Bar (Matches RontblAnc screenshot) -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <h1 id="case-title" class="case-title">BrewBucks</h1>
+      <span id="case-badge" class="case-badge">Beginner</span>
+      <span id="case-subtitle" class="case-subtitle"></span>
+    </div>
+    <div class="top-bar-right">
+      <div class="case-switcher">
+        <label for="case-select">Practice Case:</label>
+        <select id="case-select" class="case-select"></select>
+      </div>
+      <button id="btn-inspect" class="btn-cyan-outline" type="button" title="Peek at the raw database tables">
+        View Tables
+      </button>
+      <button id="btn-reset" class="btn-cyan" type="button" title="Clear all answers and restart timer">
+        Reset Quiz
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="page-layout">
+    <!-- Left Floating Sticky Sidebar (Matches RontblAnc screenshot) -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="timer-row">
+          <div id="quiz-timer" class="quiz-timer" title="Click to pause/resume">00:00:00</div>
+          <div class="timer-controls">
+            <button id="btn-timer-toggle" class="timer-mini-btn" type="button" title="Pause / Resume Timer">Pause</button>
+            <button id="btn-timer-mode" class="timer-mini-btn" type="button" title="Switch between Stopwatch and 60-min Exam Countdown">60m Exam</button>
+          </div>
+        </div>
+
+        <ol id="score-list" class="score-list">
+          <!-- Populated dynamically: 1. 0/100 (0) ... 7. 0/100 (0) -->
+        </ol>
+
+        <div class="sidebar-result">
+          Result : <span id="total-result">0</span>
+        </div>
+      </div>
+
+      <div class="sidebar-tip">
+        <strong>Shortcut:</strong> Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> inside any box to run your query.
+      </div>
+    </aside>
+
+    <!-- Center/Right Main Content -->
+    <main class="main-content">
+      <!-- ERD Section -->
+      <section class="erd-section">
+        <div id="erd-container" class="erd-container"></div>
+      </section>
+
+      <!-- Stacked Questions 1..7 -->
+      <section id="questions-container" class="questions-container"></section>
+    </main>
+  </div>
+
+  <!-- Raw Table Inspector Modal -->
+  <div id="tables-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>Database Tables (<span id="modal-case-name"></span>)</h2>
+        <button id="btn-close-modal" class="modal-close" type="button">&times;</button>
+      </div>
+      <div id="modal-tabs" class="modal-tabs"></div>
+      <div id="modal-table-body" class="modal-table-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.12.0/dist/sql-wasm.js"></script>
+  <script src="cases-data.js"></script>
+  <script src="sql-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
